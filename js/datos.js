@@ -42,7 +42,7 @@ export const DIAS_ADVIENTO = [
     pieFoto: "Tus ojitos chinitos cuando te ríes así",
     titulo: "Mi sonido favorito en el mundo",
     carta: "Esta foto me encanta porque no tiene pose ni filtro, somos simplemente nosotros riéndonos por alguna tontería. Recuerdo que fue un día que nos quedamos en el parqueo de la u, creo que nos quedamos bien dormidos esa vez. Me encanta pasar mi tiempo contigo porque siempre encontramos algo por qué reirnos.",
-    spotifyUrl: "https://open.spotify.com/track/47TyfLrGhYHHyyQWk64d0M",
+    spotifyUrl: "https://open.spotify.com/track/1sQrCwV8vvtYLqa0KQlwE9",
     firma: "Siempre tuyo, el amor de tu vida"
   },
   {
@@ -180,7 +180,7 @@ export const DIAS_ADVIENTO = [
     pieFoto: "Abrigaditos de noche y con frío pero sonriendo",
     titulo: "Cuando cae la noche contigo",
     carta: "Me gustan muchísimo nuestras fotos de noche, sin producción, solo con sudadera y ganas de seguir platicando 5 minutitos más antes de despedirnos.",
-    spotifyUrl: "https://open.spotify.com/track/4yNk9iz9WVJikRFle3XEvn",
+    spotifyUrl: "https://open.spotify.com/track/3weNRklVDqb4Rr5MhKBR3D",
     firma: "Con todo el corazón, Pablo"
   },
   {
@@ -391,7 +391,7 @@ export const DIAS_ADVIENTO = [
     pieFoto: "Acurrucados bajo la colcha navideña, mi lugar favorito",
     titulo: "Feliz Navidad, mi amor",
     carta: "Feliz Navidad. Esta foto abrazados bajo la colcha navideña es exactamente como me encanta estar contigo: calientito, en paz y sin querer soltarte. Espero de todo corazón que te haya gustado muchísimo tu regalo y cada uno de estos 25 sobres. Gracias por estos 991 días tan increíbles, te amo con toda el alma.",
-    spotifyUrl: "https://open.spotify.com/track/7uoFMmxln0GPXQ0AcCBXRq",
+    spotifyUrl: "https://open.spotify.com/track/14rZjW3RioG7WesZhYESso",
     firma: "Con todo mi amor, Pablo Bocel"
   }
 ];
