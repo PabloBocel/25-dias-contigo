@@ -1,0 +1,1586 @@
+:root {
+  --verde-noche: #102119;
+  --verde-bosque: #183225;
+  --verde-pino: #244735;
+  --verde-salvia: #5c8369;
+  --verde-eucalipto: #8fb399;
+  --verde-menta-suave: #cfe0d2;
+  --verde-oliva: #4d5d3b;
+  --papel-crema: #f7f3e8;
+  --papel-carta: #fcfaf4;
+  --tinta-oscura: #1c2b22;
+  --tinta-suave: #4a5e52;
+  --dorado: #cfa85b;
+  --dorado-oscuro: #9e7630;
+  --izabal-selva: #0f4c45;
+  --izabal-turquesa: #1e7d74;
+  --sombra-polaroid: 0 12px 24px rgba(13, 30, 21, 0.22);
+  --radio-sobre: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--papel-crema);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(92, 131, 105, 0.25), transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(207, 168, 91, 0.14), transparent 36%),
+    radial-gradient(circle at 50% 85%, rgba(36, 71, 53, 0.55), transparent 55%),
+    linear-gradient(170deg, #0e1d15 0%, #152b20 48%, #102119 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.modal-abierto {
+  overflow: hidden;
+}
+
+.oculto,
+[hidden] {
+  display: none !important;
+}
+
+.canvas-particulas,
+.canvas-confeti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.canvas-particulas {
+  z-index: 0;
+}
+
+.canvas-confeti {
+  z-index: 60;
+}
+
+.barra-prueba {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(14, 29, 21, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(207, 168, 91, 0.3);
+  font-size: 0.78rem;
+}
+
+.barra-prueba-etiqueta {
+  color: var(--dorado);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.btn-prueba {
+  border: 1px solid rgba(207, 168, 91, 0.5);
+  background: rgba(207, 168, 91, 0.16);
+  color: var(--papel-crema);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-prueba:hover {
+  background: rgba(207, 168, 91, 0.28);
+}
+
+.btn-prueba-secundario {
+  border-color: rgba(207, 224, 210, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.encabezado {
+  position: relative;
+  z-index: 2;
+  padding: 32px 18px 16px;
+  text-align: center;
+}
+
+.encabezado-interno {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.emblema-botanico {
+  color: var(--dorado);
+  margin-bottom: 8px;
+  opacity: 0.92;
+}
+
+.etiqueta-superior {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--verde-menta-suave);
+  font-weight: 600;
+}
+
+.titulo-principal {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--papel-crema);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.subtitulo-principal {
+  margin: 10px auto 0;
+  max-width: 520px;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--verde-menta-suave);
+}
+
+.barra-estado {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pildora-progreso {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(207, 224, 210, 0.22);
+  font-size: 0.86rem;
+  color: var(--papel-crema);
+  backdrop-filter: blur(6px);
+}
+
+.punto-dorado {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dorado);
+  box-shadow: 0 0 10px rgba(207, 168, 91, 0.8);
+}
+
+.btn-billetera {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(207, 168, 91, 0.55);
+  background: linear-gradient(135deg, rgba(207, 168, 91, 0.22), rgba(158, 118, 48, 0.25));
+  color: var(--papel-crema);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-billetera:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.contador-vales {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--dorado);
+  color: var(--verde-noche);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.contenedor-principal {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6px 14px 48px;
+}
+
+.intro-scrapbook {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(247, 243, 232, 0.06);
+  border: 1px dashed rgba(207, 224, 210, 0.26);
+  text-align: center;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--verde-menta-suave);
+}
+
+.intro-scrapbook p {
+  margin: 0;
+}
+
+.cuadricula-sobres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+
+@media (min-width: 640px) {
+  .cuadricula-sobres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+}
+
+@media (min-width: 960px) {
+  .cuadricula-sobres {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+}
+
+.sobre-tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 152px;
+  padding: 15px 13px 13px;
+  border: none;
+  border-radius: var(--radio-sobre);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(6, 15, 10, 0.34);
+  transform: rotate(var(--rotacion, 0deg));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, filter 0.26s ease;
+}
+
+.sobre-tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.06));
+  clip-path: polygon(0 0, 100% 0, 50% 82%);
+  pointer-events: none;
+}
+
+.sobre-tarjeta::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.sobre-tarjeta:hover {
+  transform: translateY(-4px) rotate(0deg) scale(1.02);
+  box-shadow: 0 18px 32px rgba(6, 15, 10, 0.44);
+}
+
+.sobre-tarjeta:active {
+  transform: scale(0.98);
+}
+
+.sobre-tarjeta.bloqueado {
+  filter: saturate(0.84) brightness(0.93);
+}
+
+.sobre-tarjeta.sacudida {
+  animation: sacudirSobre 0.42s ease;
+}
+
+@keyframes sacudirSobre {
+  0%, 100% { transform: rotate(var(--rotacion, 0deg)) translateX(0); }
+  22% { transform: rotate(-2.5deg) translateX(-5px); }
+  45% { transform: rotate(2.5deg) translateX(5px); }
+  70% { transform: rotate(-1.5deg) translateX(-3px); }
+}
+
+.sobre-bosque {
+  background: linear-gradient(155deg, #214231 0%, #173024 100%);
+  color: var(--papel-crema);
+}
+
+.sobre-salvia {
+  background: linear-gradient(155deg, #5e846a 0%, #486b54 100%);
+  color: var(--papel-crema);
+}
+
+.sobre-oliva {
+  background: linear-gradient(155deg, #5c6c46 0%, #445232 100%);
+  color: var(--papel-crema);
+}
+
+.sobre-menta {
+  background: linear-gradient(155deg, #7da187 0%, #5b8066 100%);
+  color: #102119;
+}
+
+.sobre-crema {
+  background: linear-gradient(155deg, #f3ede0 0%, #e4dcc8 100%);
+  color: var(--tinta-oscura);
+}
+
+.sobre-crema::after {
+  border-color: rgba(36, 71, 53, 0.18);
+}
+
+.sobre-izabal {
+  background: linear-gradient(155deg, #1b6f67 0%, #104943 100%);
+  color: #f2fbf8;
+}
+
+.sobre-navidad {
+  background: linear-gradient(155deg, #27533b 0%, #153123 100%);
+  color: var(--papel-crema);
+  box-shadow: 0 14px 30px rgba(207, 168, 91, 0.22);
+}
+
+.sobre-navidad::after {
+  border-color: rgba(207, 168, 91, 0.48);
+}
+
+.washi-sobre {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 58px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(207, 224, 210, 0.45);
+  border-left: 2px dotted rgba(255, 255, 255, 0.4);
+  border-right: 2px dotted rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.sobre-cabecera {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sobre-mes {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.82;
+  font-weight: 600;
+}
+
+.sobre-insignia {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+}
+
+.sobre-crema .sobre-insignia {
+  background: rgba(36, 71, 53, 0.12);
+}
+
+.sello-cera {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin: 6px 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fff8ea;
+  background: radial-gradient(circle at 32% 28%, #d7b269 0%, #b5893a 58%, #855e1e 100%);
+  box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.34),
+    inset 0 2px 3px rgba(255, 244, 214, 0.45),
+    inset 0 -3px 5px rgba(72, 46, 8, 0.48);
+}
+
+.sello-cera::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 245, 220, 0.42);
+}
+
+.sobre-tarjeta.abierto .sello-cera {
+  background: radial-gradient(circle at 32% 28%, #77a384 0%, #4b7459 62%, #2f4f3a 100%);
+}
+
+.sobre-izabal .sello-cera {
+  background: radial-gradient(circle at 32% 28%, #f0c975 0%, #c99238 62%, #8e5f18 100%);
+}
+
+.sobre-pie {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.sobre-estado-texto {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pie-pagina {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px 36px;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  color: var(--verde-menta-suave);
+}
+
+.pie-pagina p {
+  margin: 0;
+}
+
+.toast-aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 70;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  pointer-events: none;
+  max-width: min(90vw, 420px);
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(16, 33, 25, 0.95);
+  border: 1px solid rgba(207, 168, 91, 0.55);
+  color: var(--papel-crema);
+  font-size: 0.88rem;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-aviso.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(7, 16, 11, 0.8);
+  backdrop-filter: blur(7px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-tarjeta {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  border-radius: 22px;
+  padding: 20px 18px 22px;
+  background:
+    radial-gradient(circle at top right, rgba(143, 179, 153, 0.22), transparent 40%),
+    linear-gradient(180deg, #faf6ec 0%, #f1ead8 100%);
+  color: var(--tinta-oscura);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  animation: entrarModal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-tarjeta.tema-izabal {
+  background:
+    radial-gradient(circle at top right, rgba(30, 125, 116, 0.22), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(230, 184, 92, 0.18), transparent 40%),
+    linear-gradient(180deg, #effaf7 0%, #def2ec 100%);
+  border-color: rgba(30, 125, 116, 0.35);
+}
+
+.modal-tarjeta.tema-navidad {
+  background:
+    radial-gradient(circle at top center, rgba(207, 168, 91, 0.22), transparent 45%),
+    linear-gradient(180deg, #fbf7ec 0%, #efe6cf 100%);
+  border-color: rgba(207, 168, 91, 0.6);
+}
+
+@keyframes entrarModal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.btn-cerrar-modal {
+  position: sticky;
+  top: 6px;
+  float: right;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 43, 34, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--tinta-oscura);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-cerrar-modal:hover {
+  background: #ffffff;
+  transform: rotate(90deg);
+}
+
+.modal-encabezado {
+  text-align: center;
+  padding-top: 2px;
+  clear: both;
+}
+
+.modal-etiqueta-dia {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--verde-pino);
+}
+
+.tema-izabal .modal-etiqueta-dia {
+  color: var(--izabal-selva);
+}
+
+.modal-insignia-especial {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #176961;
+  color: #ffffff;
+}
+
+.tema-navidad .modal-insignia-especial {
+  background: var(--dorado-oscuro);
+}
+
+.modal-titulo {
+  margin: 8px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 5.5vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--tinta-oscura);
+}
+
+.marco-polaroid {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 22px auto 18px;
+  padding: 10px 10px 15px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: var(--sombra-polaroid);
+  transform: rotate(-1.3deg);
+  transition: transform 0.28s ease;
+  cursor: pointer;
+}
+
+.marco-polaroid.inclinada {
+  transform: rotate(1.2deg) scale(1.015);
+}
+
+.washi-tape {
+  position: absolute;
+  top: -10px;
+  width: 64px;
+  height: 20px;
+  background: rgba(143, 179, 153, 0.65);
+  border-left: 2px dotted rgba(255, 255, 255, 0.65);
+  border-right: 2px dotted rgba(255, 255, 255, 0.65);
+  z-index: 2;
+}
+
+.tema-izabal .washi-tape {
+  background: rgba(30, 125, 116, 0.48);
+}
+
+.washi-izq {
+  left: 14px;
+  transform: rotate(-14deg);
+}
+
+.washi-der {
+  right: 14px;
+  transform: rotate(12deg);
+}
+
+.contenedor-foto {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e9efe9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen-dia {
+  width: 100%;
+  max-height: 52vh;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: filter 0.35s ease;
+}
+
+.ilustracion-fallback {
+  width: 100%;
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(207, 168, 91, 0.2), transparent 50%),
+    linear-gradient(145deg, #d7e5d9 0%, #b7d0be 100%);
+  color: var(--verde-bosque);
+  text-align: center;
+}
+
+.tema-izabal .ilustracion-fallback {
+  background:
+    radial-gradient(circle at 75% 22%, rgba(230, 184, 92, 0.35), transparent 45%),
+    linear-gradient(155deg, #bde4de 0%, #6eb8af 100%);
+  color: #0b3c37;
+}
+
+.pie-foto {
+  margin: 12px 4px 0;
+  font-family: "Caveat", cursive;
+  font-size: 1.38rem;
+  line-height: 1.15;
+  text-align: center;
+  color: #2b3c32;
+}
+
+.carta-papel {
+  padding: 17px 17px 15px;
+  border-radius: 14px;
+  background: var(--papel-carta);
+  border: 1px solid rgba(36, 71, 53, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.texto-carta {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--tinta-oscura);
+}
+
+.firma-carta {
+  margin: 12px 0 0;
+  font-family: "Caveat", cursive;
+  font-size: 1.48rem;
+  text-align: right;
+  color: var(--verde-pino);
+}
+
+.tarjeta-cancion {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1b3829 0%, #2b543f 100%);
+  border: 1px solid rgba(207, 168, 91, 0.45);
+  color: var(--papel-crema);
+}
+
+.cancion-etiqueta {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.cancion-letra {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.45;
+  color: #fcfaf4;
+}
+
+.cancion-autor {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--verde-menta-suave);
+  text-align: right;
+}
+
+/* Contador especial Día 13 */
+.seccion-contador-amor {
+  margin: 18px 0;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1b3a2b 0%, #2d5942 100%);
+  color: var(--papel-crema);
+  text-align: center;
+}
+
+.contador-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.contador-celda {
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(207, 168, 91, 0.35);
+}
+
+.contador-num {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--dorado);
+  line-height: 1;
+}
+
+.contador-txt {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--verde-menta-suave);
+}
+
+/* Contenedor general de minijuegos */
+.seccion-juego {
+  margin: 18px 0;
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(36, 71, 53, 0.16);
+}
+
+.juego-instruccion {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--verde-bosque);
+  line-height: 1.45;
+}
+
+.juego-estado-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.btn-juego-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #224634 0%, #34654c 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.2s ease;
+}
+
+.btn-juego-accion:active {
+  transform: scale(0.97);
+}
+
+.btn-juego-dorado {
+  background: linear-gradient(135deg, #c99e4b 0%, #a57c2f 100%);
+  color: #102119;
+}
+
+.btn-juego-centro {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Puzzle 3x3 */
+.puzzle-grid {
+  width: min(100%, 300px);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--verde-bosque);
+  touch-action: manipulation;
+}
+
+.puzzle-pieza {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.puzzle-pieza.seleccionada {
+  border-color: var(--dorado);
+  transform: scale(0.94);
+  box-shadow: 0 0 0 2px rgba(207, 168, 91, 0.55);
+}
+
+/* Memoria 3x4 */
+.memoria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.memoria-carta {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 700px;
+}
+
+.memoria-carta-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.memoria-carta.volteada .memoria-carta-inner,
+.memoria-carta.encontrada .memoria-carta-inner {
+  transform: rotateY(180deg);
+}
+
+.memoria-cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.memoria-frente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #224634 0%, #3a6a51 100%);
+  border: 1.5px solid rgba(207, 168, 91, 0.5);
+  color: var(--dorado);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.memoria-dorso {
+  transform: rotateY(180deg);
+  border: 2px solid var(--verde-salvia);
+  background: #ffffff;
+}
+
+.memoria-dorso img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Frasco de razones */
+.frasco-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.frasco-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  transition: transform 0.18s ease;
+}
+
+.frasco-btn:active {
+  transform: scale(0.95) rotate(-3deg);
+}
+
+.frasco-notas {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.frasco-nota {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #fffdf6;
+  border-left: 4px solid var(--dorado);
+  font-size: 0.88rem;
+  color: var(--tinta-oscura);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  animation: entrarModal 0.28s ease;
+}
+
+/* Cuarto oscuro Polaroid */
+.revelar-escena {
+  position: relative;
+  width: min(100%, 300px);
+  min-height: 200px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #14271d;
+  cursor: pointer;
+}
+
+.revelar-escena img {
+  width: 100%;
+  height: auto;
+  max-height: 44vh;
+  object-fit: contain;
+  display: block;
+  transition: filter 0.35s ease;
+}
+
+.revelar-destello {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #fff7de;
+  background: radial-gradient(circle, rgba(255, 240, 190, 0.95) 0%, rgba(207, 168, 91, 0.55) 70%);
+  box-shadow: 0 0 18px rgba(207, 168, 91, 0.9);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  animation: pulsoDestello 1.3s infinite ease-in-out;
+}
+
+@keyframes pulsoDestello {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.14); }
+}
+
+/* Ruleta */
+.ruleta-contenedor {
+  position: relative;
+  width: 224px;
+  height: 224px;
+  margin: 8px auto 14px;
+}
+
+.ruleta-puntero {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 20px solid var(--dorado-oscuro);
+  z-index: 3;
+}
+
+.ruleta-disco {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6px solid var(--dorado);
+  background: conic-gradient(
+    #214231 0deg 90deg,
+    #5e846a 90deg 180deg,
+    #4d5d3b 180deg 270deg,
+    #1e7d74 270deg 360deg
+  );
+  box-shadow: 0 10px 24px rgba(16, 33, 25, 0.25);
+  transition: transform 3.2s cubic-bezier(0.14, 0.85, 0.22, 1);
+  display: grid;
+  place-items: center;
+}
+
+.ruleta-centro {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #faf6ec;
+  border: 3px solid var(--dorado);
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  color: var(--verde-bosque);
+}
+
+.ruleta-leyenda {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 0.76rem;
+}
+
+.ruleta-leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.ruleta-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Trivia */
+.trivia-caja {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trivia-pregunta {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--tinta-oscura);
+  text-align: center;
+}
+
+.trivia-opcion {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(36, 71, 53, 0.25);
+  background: #ffffff;
+  color: var(--tinta-oscura);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.trivia-opcion.correcta {
+  background: #d7ebd9;
+  border-color: #2c6e44;
+}
+
+.trivia-opcion.incorrecta {
+  background: #f9dede;
+  border-color: #b44343;
+}
+
+/* Sello de Izabal */
+.pasaporte-tarjeta {
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fbfaf3 0%, #e7f3ef 100%);
+  border: 2px solid #1b6f67;
+  text-align: center;
+}
+
+.sello-izabal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 132px;
+  margin: 8px auto 12px;
+  border-radius: 50%;
+  border: 3px dashed #b5893a;
+  color: #0f4c45;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  opacity: 0.28;
+  transform: scale(1.2) rotate(-8deg);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sello-izabal.estampado {
+  opacity: 1;
+  transform: scale(1) rotate(-8deg);
+}
+
+/* Atrapa corazones canvas */
+.canvas-juego-atrapa {
+  width: 100%;
+  max-width: 340px;
+  height: 250px;
+  margin: 0 auto;
+  display: block;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #173024 0%, #274c39 100%);
+  border: 2px solid rgba(207, 168, 91, 0.45);
+  touch-action: none;
+}
+
+/* Tarjetas de deseos */
+.deseos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.deseo-tarjeta {
+  width: 100%;
+  min-height: 60px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(207, 168, 91, 0.5);
+  background: linear-gradient(135deg, #214533 0%, #2f5c45 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.25s ease;
+}
+
+.deseo-tarjeta.abierta {
+  background: #ffffff;
+  color: var(--tinta-oscura);
+  border-color: var(--verde-salvia);
+}
+
+/* Vela Nochebuena */
+.vela-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.vela-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.llama-vela {
+  transform-origin: 50% 90%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.llama-vela.encendida {
+  opacity: 1;
+  animation: bailarLlama 1.2s infinite ease-in-out alternate;
+}
+
+@keyframes bailarLlama {
+  from { transform: scale(1) rotate(-2deg); }
+  to { transform: scale(1.06) rotate(3deg); }
+}
+
+/* Rasca y gana */
+.seccion-rasca {
+  margin-top: 18px;
+}
+
+.rasca-marco {
+  position: relative;
+  min-height: 168px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px dashed var(--dorado-oscuro);
+  background: linear-gradient(145deg, #fffaf0 0%, #f4ead2 100%);
+  box-shadow: 0 10px 24px rgba(158, 118, 48, 0.18);
+  user-select: none;
+}
+
+.rasca-premio-oculto {
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.rasca-corona {
+  display: inline-block;
+  font-size: 1.35rem;
+  color: var(--dorado-oscuro);
+}
+
+.rasca-etiqueta {
+  margin: 4px 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde-pino);
+}
+
+.rasca-titulo {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--tinta-oscura);
+}
+
+.rasca-detalle {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--tinta-suave);
+}
+
+.canvas-rasca {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.45s ease;
+}
+
+.canvas-rasca.descubierto {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rasca-indicacion {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 33, 25, 0.78);
+  color: #fff9ec;
+  font-size: 0.76rem;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* Ticket vale */
+.ticket-vale {
+  margin-top: 18px;
+  padding: 6px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #214533 0%, #37644b 100%);
+  color: var(--papel-crema);
+  box-shadow: 0 12px 24px rgba(16, 33, 25, 0.2);
+}
+
+.tema-izabal .ticket-vale {
+  background: linear-gradient(135deg, #0e4a44 0%, #1c786f 100%);
+}
+
+.tema-navidad .ticket-vale {
+  background: linear-gradient(135deg, #1b3c2b 0%, #685124 100%);
+}
+
+.ticket-borde-interno {
+  padding: 15px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(207, 168, 91, 0.65);
+}
+
+.ticket-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ticket-tipo {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+.ticket-estado {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.ticket-estado.usado {
+  background: rgba(207, 168, 91, 0.3);
+  color: #ffe8b6;
+}
+
+.vale-titulo {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.vale-detalle {
+  margin: 7px 0 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(247, 243, 232, 0.9);
+}
+
+.ticket-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-whatsapp,
+.btn-marcar-usado {
+  flex: 1 1 160px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+
+.btn-whatsapp {
+  border: none;
+  background: var(--dorado);
+  color: var(--verde-noche);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-1px);
+  background: #dbb76e;
+}
+
+.btn-marcar-usado {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.modal-billetera {
+  max-width: 600px;
+}
+
+.billetera-subtitulo {
+  margin: 8px 0 16px;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.lista-vales-billetera {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.item-billetera {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(36, 71, 53, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-billetera.usado {
+  opacity: 0.72;
+}
+
+.item-billetera-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--verde-pino);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.item-billetera h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.32rem;
+  color: var(--tinta-oscura);
+}
+
+.item-billetera p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--tinta-suave);
+  line-height: 1.45;
+}
+
+.item-billetera-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-mini-wa,
+.btn-mini-estado {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-mini-wa {
+  background: var(--verde-bosque);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-mini-estado {
+  background: transparent;
+  color: var(--verde-bosque);
+  border: 1px solid rgba(24, 50, 37, 0.28);
+}
+
+.billetera-vacia {
+  padding: 28px 16px;
+  text-align: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 480px) {
+  .modal-tarjeta {
+    padding: 18px 14px 20px;
+    border-radius: 18px;
+  }
+
+  .sobre-tarjeta {
+    min-height: 142px;
+  }
+}

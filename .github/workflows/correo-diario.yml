@@ -1,0 +1,33 @@
+name: Aviso diario del calendario
+
+on:
+  schedule:
+    - cron: "0 13 1-25 12 *"
+  workflow_dispatch:
+    inputs:
+      dia_forzado:
+        description: "Dia opcional del 1 al 25 para probar el correo"
+        required: false
+        default: ""
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enviar correo diario
+        env:
+          CORREO_NOVIA: ${{ secrets.CORREO_NOVIA }}
+          NOMBRE_NOVIA: ${{ secrets.NOMBRE_NOVIA }}
+          GMAIL_REMITENTE: ${{ secrets.GMAIL_REMITENTE }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          URL_CALENDARIO: ${{ secrets.URL_CALENDARIO }}
+          DIA_FORZADO: ${{ github.event.inputs.dia_forzado }}
+        run: node scripts/enviar-correo-diario.js

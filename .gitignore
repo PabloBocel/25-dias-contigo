@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+js/config-privada.js
+assets/fotos/originales/
+assets/fotos/COMO_PONER_LAS_FOTOS.txt
+preview-server.js
