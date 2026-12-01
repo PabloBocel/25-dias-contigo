@@ -782,6 +782,22 @@ body.modal-abierto {
   text-align: right;
 }
 
+.bloque-spotify {
+  margin-top: 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(16, 33, 25, 0.16);
+  background: #183225;
+}
+
+.bloque-spotify iframe {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+  display: block;
+}
+
 /* Contador especial Día 13 */
 .seccion-contador-amor {
   margin: 18px 0;

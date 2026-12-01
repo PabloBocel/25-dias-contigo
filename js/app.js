@@ -52,6 +52,7 @@ const dom = {
   bloqueCancion: document.getElementById("bloqueCancion"),
   cancionLetra: document.getElementById("cancionLetra"),
   cancionAutor: document.getElementById("cancionAutor"),
+  bloqueSpotify: document.getElementById("bloqueSpotify"),
   firmaCarta: document.getElementById("firmaCarta"),
   seccionRasca: document.getElementById("seccionRasca"),
   canvasRasca: document.getElementById("canvasRasca"),
@@ -335,16 +336,44 @@ function renderizarContadorAmor(item) {
   `;
 }
 
+function extraerIdSpotify(valor) {
+  if (!valor) return "";
+  const coincidencia = String(valor).match(/track\/([a-zA-Z0-9]+)/);
+  if (coincidencia) return coincidencia[1];
+  return /^[a-zA-Z0-9]{15,30}$/.test(String(valor).trim()) ? String(valor).trim() : "";
+}
+
+function renderizarSpotify(item) {
+  const trackId = extraerIdSpotify(item.spotifyUrl || item.spotifyTrackId);
+  if (!trackId) {
+    dom.bloqueSpotify.innerHTML = "";
+    dom.bloqueSpotify.classList.add("oculto");
+    return;
+  }
+  dom.bloqueSpotify.classList.remove("oculto");
+  dom.bloqueSpotify.innerHTML = `
+    <iframe
+      title="Canción de Spotify"
+      src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+    ></iframe>
+  `;
+}
+
 function mostrarContenidoPostJuego(item, mostrar) {
   if (mostrar) {
     dom.marcoPolaroid.classList.toggle("oculto", !item.foto);
     dom.bloqueCarta.classList.remove("oculto");
+    renderizarSpotify(item);
     const vale = obtenerValeDeDia(item);
     dom.seccionVale.classList.toggle("oculto", !vale);
     if (vale) actualizarVistaValeModal(item, vale);
   } else {
     dom.marcoPolaroid.classList.add("oculto");
     dom.bloqueCarta.classList.add("oculto");
+    dom.bloqueSpotify.innerHTML = "";
+    dom.bloqueSpotify.classList.add("oculto");
     dom.seccionVale.classList.add("oculto");
   }
 }
@@ -943,6 +972,7 @@ function abrirModalDia(item) {
     dom.seccionJuego.innerHTML = "";
     dom.marcoPolaroid.classList.remove("oculto");
     dom.bloqueCarta.classList.remove("oculto");
+    renderizarSpotify(item);
     dom.seccionRasca.classList.remove("oculto");
     dom.rascaTitulo.textContent = item.vale.titulo;
     dom.rascaDetalle.textContent = item.vale.detalle;
@@ -1104,6 +1134,8 @@ function verificarProgresoRasca(ctx, ancho, alto, item) {
 
 function cerrarModalDia() {
   limpiarJuegoActual();
+  dom.bloqueSpotify.innerHTML = "";
+  dom.bloqueSpotify.classList.add("oculto");
   dom.modalDia.hidden = true;
   if (dom.modalBilletera.hidden) {
     document.body.classList.remove("modal-abierto");

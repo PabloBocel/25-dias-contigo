@@ -41,7 +41,7 @@ export const DIAS_ADVIENTO = [
     foto: "assets/fotos/foto-02.jpg",
     pieFoto: "Tus ojitos chinitos cuando te ríes así",
     titulo: "Mi sonido favorito en el mundo",
-    carta: "Esta foto me encanta porque no tiene pose ni filtro, somos simplemente nosotros riéndonos por alguna tontería. Verte reír así con toda la cara es de las cosas que más paz me dan en la vida.",
+    carta: "Esta foto me encanta porque no tiene pose ni filtro, somos simplemente nosotros riéndonos por alguna tontería. Recuerdo que fue un día que nos quedamos en el parqueo de la u, creo que nos quedamos bien dormidos esa vez. Me encanta pasar mi tiempo contigo porque siempre encontramos algo por qué reirnos.",
     firma: "Siempre tuyo, el amor de tu vida"
   },
   {
@@ -54,8 +54,8 @@ export const DIAS_ADVIENTO = [
     instruccionJuego: "Toca 2 piezas para cambiarlas de lugar hasta armar nuestra foto",
     pieFoto: "Con la camisola de Guate y ese beso que lo dice todo",
     titulo: "Arma este momento nuestro",
-    carta: "Lo lograste. Me encanta esa foto con nuestras camisolas puestas y rodeados de verde, porque resume muy bien lo que somos cuando estamos juntos: equipo, cariño y cero pena de demostrarnos cuánto nos queremos.",
-    firma: "Te ama muchísimo, Pablo Bocel"
+    carta: "Lo lograste. Esta foto es de mis favoritas, la tengo como perfil en mis destacadas porque siento que salimos hermosos.",
+    firma: "Te amo muchísimo, Pablo Bocel"
   },
   {
     dia: 4,
@@ -64,7 +64,7 @@ export const DIAS_ADVIENTO = [
     foto: "assets/fotos/foto-04.jpg",
     pieFoto: "Llenos de harina pero orgullosos de nuestra pasta",
     titulo: "Cocinar contigo sabe mejor",
-    carta: "Todavía me da risa acordarme de nosotros con las gabachas puestas sosteniendo esas tiras de pasta como si fuéramos chefs expertos. Contigo hasta meterse a la cocina a hacer relajo se vuelve una cita inolvidable.",
+    carta: "Todavía me da risa acordarme de nosotros sosteniendo esas tiras de pasta como si fuéramos chefs expertos. Nuestra primera vez cocinando pasta fresca y nos quedó buenísima, además de que nos divertimos un montón. Me encanta que podamos hacer cosas nuevas juntos y que siempre nos salga algo bonito.",
     firma: "Con todo el corazón, Pablo"
   },
   {
@@ -74,7 +74,7 @@ export const DIAS_ADVIENTO = [
     foto: "assets/fotos/foto-03.jpg",
     pieFoto: "En el sillón sin hacer nada y pasándola increíble",
     titulo: "Nuestro plan favorito no ocupa mucho",
-    carta: "Contigo no hace falta un plan carísimo para pasarla bien. Sentarnos en un sillón a platicar y descansar pegaditos ya hace que valga la pena toda la semana.",
+    carta: "No nos hace falta un plan carísimo para pasarla bien. Sentarnos en un sillón a platicar y descansar pegaditos ya hace que valga la pena toda la semana.",
     firma: "Tuyo siempre, el amor de tu vida",
     vale: {
       titulo: "Vale por elegir película o serie sin reclamos",
@@ -89,7 +89,7 @@ export const DIAS_ADVIENTO = [
     foto: "assets/fotos/foto-06.jpg",
     pieFoto: "Nuestros mejores ángulos según nosotros",
     titulo: "Cero poses, pura confianza",
-    carta: "Si alguien revisa nuestra galería no va a entender por qué tenemos fotos desde el piso haciéndonos los serios, pero a mí me fascina que contigo pueda ser completamente yo sin andar cuidando apariencias.",
+    carta: "Si alguien revisa nuestra galería no va a entender por qué tenemos fotos tan alocadas, pero a mí me encanta que podamos ser nosotros mismos y reírnos de lo que sea. Gracias por dejarme ser así contigo y por hacerme sentir tan cómodo.",
     firma: "Con todo mi amor, Pablo Bocel"
   },
   {
@@ -127,13 +127,14 @@ export const DIAS_ADVIENTO = [
     tipo: "recuerdo",
     temaSobre: "oliva",
     foto: "assets/fotos/foto-09.jpg",
-    pieFoto: "Lentes puestos en el concierto de Álvaro Díaz",
+    pieFoto: "Nuestro primer concierto juntos",
     titulo: "Contigo en el concierto de Álvaro Díaz",
     carta: "Ir contigo a ver a Álvaro Díaz, caminar entre tanta gente y saber que solo con voltear a verte ya estoy en mi lugar favorito es algo que guardo con muchísimo cariño. Ojalá sigamos cantando juntos en mil conciertos más.",
     cancion: {
       letra: "Un atardecer contigo no lo cambio por ninguno. Este es el amor del cual mi abuelito me hablaba, querer estar a tu lado hasta que el pelo esté lleno de canas.",
       autor: "Yoko, Álvaro Díaz"
     },
+    spotifyUrl: "https://open.spotify.com/track/6dlZryuz7NIz20faRoZV4k",
     firma: "Con todo el corazón, Pablo"
   },
   {
@@ -386,11 +387,6 @@ export const DIAS_ADVIENTO = [
     pieFoto: "Acurrucados bajo la colcha navideña, mi lugar favorito",
     titulo: "Feliz Navidad, mi amor",
     carta: "Feliz Navidad. Esta foto abrazados bajo la colcha navideña es exactamente como me encanta estar contigo: calientito, en paz y sin querer soltarte. Espero de todo corazón que te haya gustado muchísimo tu regalo y cada uno de estos 25 sobres. Gracias por estos 991 días tan increíbles, te amo con toda el alma.",
-    firma: "Con todo mi amor, Pablo Bocel",
-    vale: {
-      titulo: "Sobre navideño en efectivo para ti",
-      detalle: "Un dinerito extra de Navidad para que te compres otro gustito o lo guardes para lo que tú quieras, esperando que te haya encantado tu regalo",
-      mensajeWhatsApp: "Amor, acabo de abrir el sobre de Navidad del día 25 y me encantó todo, te amo muchísimo"
-    }
+    firma: "Con todo mi amor, Pablo Bocel"
   }
 ];
