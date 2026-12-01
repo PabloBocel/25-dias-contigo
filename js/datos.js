@@ -60,9 +60,17 @@ export const DIAS_ADVIENTO = [
   },
   {
     dia: 4,
-    tipo: "recuerdo",
+    tipo: "juego",
+    subtipoJuego: "receta",
     temaSobre: "oliva",
     foto: "assets/fotos/foto-04.jpg",
+    instruccionJuego: "Toca los 4 ingredientes para mezclar nuestra receta y abrir el recuerdo",
+    recetaIngredientes: [
+      "2 tazas de risas en cualquier lugar",
+      "1 pizca de paciencia cuando toca improvisar",
+      "Ganas de probar siempre cosas nuevas juntos",
+      "Todo el cariño del mundo al gusto"
+    ],
     pieFoto: "Llenos de harina pero orgullosos de nuestra pasta",
     titulo: "Cocinar contigo sabe mejor",
     carta: "Todavía me da risa acordarme de nosotros sosteniendo esas tiras de pasta como si fuéramos chefs expertos. Nuestra primera vez cocinando pasta fresca y nos quedó buenísima, además de que nos divertimos un montón. Me encanta que podamos hacer cosas nuevas juntos y que siempre nos salga algo bonito.",
@@ -86,9 +94,11 @@ export const DIAS_ADVIENTO = [
   {
     dia: 6,
     tipo: "recuerdo",
+    subtipoEspecial: "polaroidFlip",
     temaSobre: "bosque",
     foto: "assets/fotos/foto-06.jpg",
-    pieFoto: "Nuestros mejores ángulos según nosotros",
+    pieFoto: "Toca la foto para ver la nota de atrás",
+    notaAtras: "Si algún día nos volvemos viejitos, ojalá sigamos tomándonos fotos igual de chistosas sin que nos importe nada. Te amo muchísimo.",
     titulo: "Cero poses, pura confianza",
     carta: "Si alguien revisa nuestra galería no va a entender por qué tenemos fotos tan alocadas, pero a mí me encanta que podamos ser nosotros mismos y reírnos de lo que sea. Gracias por dejarme ser así contigo y por hacerme sentir tan cómodo.",
     firma: "Con todo mi amor, Pablo Bocel"
@@ -116,11 +126,18 @@ export const DIAS_ADVIENTO = [
   {
     dia: 8,
     tipo: "recuerdo",
+    subtipoEspecial: "buzon",
     temaSobre: "crema",
     foto: "assets/fotos/foto-05.jpg",
     pieFoto: "Tu carita probando lo que cocinamos juntos",
     titulo: "Al final sí nos quedó buenísima",
     carta: "Esta es la segunda parte del día de la pasta, ya sentados disfrutando lo que preparamos. Me encanta cómo te brillan los ojos cuando la comida está rica y cómo disfrutamos cada cosa nueva que probamos juntos.",
+    buzonPregunta: "Qué otra cosa deberíamos cocinar juntos la próxima vez",
+    buzonOpciones: [
+      "Pizza casera desde cero",
+      "Un postre de chocolate",
+      "Sushi hecho por nosotros"
+    ],
     firma: "Te ama muchísimo, Pablo Bocel"
   },
   {
@@ -325,9 +342,11 @@ export const DIAS_ADVIENTO = [
   },
   {
     dia: 21,
-    tipo: "recuerdo",
+    tipo: "juego",
+    subtipoJuego: "estrellas",
     temaSobre: "crema",
     foto: "assets/fotos/foto-18.jpg",
+    instruccionJuego: "Toca las 5 estrellas en orden del 1 al 5 para formar un corazón y abrir el recuerdo",
     pieFoto: "De noche y pegaditos frente a las hojas verdes",
     titulo: "Qué bien nos entendemos en todo",
     carta: "Hoy que repasamos lo vivido en Izabal me doy cuenta de lo fácil que es todo contigo hasta cuando toca madrugar o caminar bastante. Me encanta volver a casa y seguir abrazándote así de cerquita.",

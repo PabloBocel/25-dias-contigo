@@ -53,6 +53,7 @@ const dom = {
   cancionLetra: document.getElementById("cancionLetra"),
   cancionAutor: document.getElementById("cancionAutor"),
   bloqueSpotify: document.getElementById("bloqueSpotify"),
+  seccionExtra: document.getElementById("seccionExtra"),
   firmaCarta: document.getElementById("firmaCarta"),
   seccionRasca: document.getElementById("seccionRasca"),
   canvasRasca: document.getElementById("canvasRasca"),
@@ -363,7 +364,8 @@ function renderizarSpotify(item) {
 
 function mostrarContenidoPostJuego(item, mostrar) {
   if (mostrar) {
-    dom.marcoPolaroid.classList.toggle("oculto", !item.foto);
+    const ocultarPolaroidNormal = !item.foto || item.subtipoEspecial === "polaroidFlip";
+    dom.marcoPolaroid.classList.toggle("oculto", ocultarPolaroidNormal);
     dom.bloqueCarta.classList.remove("oculto");
     renderizarSpotify(item);
     const vale = obtenerValeDeDia(item);
@@ -456,6 +458,12 @@ function iniciarJuegoModal(item, forzarReinicio = false) {
       break;
     case "vela":
       montarVelaNochebuena(item);
+      break;
+    case "receta":
+      montarReceta(item);
+      break;
+    case "estrellas":
+      montarEstrellas(item);
       break;
     default:
       mostrarContenidoPostJuego(item, true);
@@ -930,6 +938,225 @@ function montarVelaNochebuena(item) {
   });
 }
 
+function montarReceta(item) {
+  let marcados = 0;
+  const total = item.recetaIngredientes.length;
+
+  dom.seccionJuego.innerHTML = `
+    <p class="juego-instruccion">${item.instruccionJuego}</p>
+    <div class="juego-estado-barra">
+      <span>Ingredientes listos</span>
+      <span id="recetaConteo">0 de ${total}</span>
+    </div>
+    <div id="recetaLista" class="receta-lista"></div>
+  `;
+
+  const lista = dom.seccionJuego.querySelector("#recetaLista");
+  const conteo = dom.seccionJuego.querySelector("#recetaConteo");
+
+  item.recetaIngredientes.forEach((texto) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "receta-item";
+    btn.innerHTML = `
+      <span class="receta-check" aria-hidden="true"></span>
+      <span>${texto}</span>
+    `;
+    btn.addEventListener("click", () => {
+      if (btn.classList.contains("marcado")) return;
+      btn.classList.add("marcado");
+      btn.querySelector(".receta-check").textContent = "✓";
+      marcados += 1;
+      conteo.textContent = `${marcados} de ${total}`;
+      if (marcados === total) {
+        dom.seccionJuego.querySelector(".juego-instruccion").textContent = "Receta lista con mucho cariño";
+        setTimeout(() => marcarJuegoCompletado(item), 350);
+      }
+    });
+    lista.appendChild(btn);
+  });
+}
+
+function montarEstrellas(item) {
+  const puntos = [
+    { num: 1, x: 50, y: 36 },
+    { num: 2, x: 75, y: 24 },
+    { num: 3, x: 82, y: 54 },
+    { num: 4, x: 50, y: 84 },
+    { num: 5, x: 18, y: 54 }
+  ];
+  let siguiente = 1;
+
+  dom.seccionJuego.innerHTML = `
+    <p class="juego-instruccion">${item.instruccionJuego}</p>
+    <div id="cieloEstrellas" class="cielo-estrellas">
+      <svg id="cieloSvg" class="cielo-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+  `;
+
+  const cielo = dom.seccionJuego.querySelector("#cieloEstrellas");
+  const svg = dom.seccionJuego.querySelector("#cieloSvg");
+
+  const agregarLinea = (p1, p2) => {
+    const linea = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    linea.setAttribute("x1", String(p1.x));
+    linea.setAttribute("y1", String(p1.y));
+    linea.setAttribute("x2", String(p2.x));
+    linea.setAttribute("y2", String(p2.y));
+    linea.setAttribute("stroke", "#e6b85c");
+    linea.setAttribute("stroke-width", "1.6");
+    linea.setAttribute("stroke-linecap", "round");
+    svg.appendChild(linea);
+  };
+
+  puntos.forEach((p) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "estrella-btn";
+    btn.style.left = `${p.x}%`;
+    btn.style.top = `${p.y}%`;
+    btn.textContent = String(p.num);
+    btn.setAttribute("aria-label", `Estrella ${p.num}`);
+
+    btn.addEventListener("click", () => {
+      if (p.num < siguiente) return;
+      if (p.num !== siguiente) {
+        mostrarToast("Sigue el orden del 1 al 5");
+        return;
+      }
+      btn.classList.add("iluminada");
+      if (siguiente > 1) {
+        agregarLinea(puntos[siguiente - 2], p);
+      }
+      if (siguiente === puntos.length) {
+        agregarLinea(p, { x: 25, y: 24 });
+        agregarLinea({ x: 25, y: 24 }, puntos[0]);
+        dom.seccionJuego.querySelector(".juego-instruccion").textContent = "Corazón encendido";
+        setTimeout(() => marcarJuegoCompletado(item), 550);
+      }
+      siguiente += 1;
+    });
+
+    cielo.appendChild(btn);
+  });
+}
+
+function renderizarExtrasEspeciales(item) {
+  dom.seccionExtra.innerHTML = "";
+  dom.seccionExtra.classList.add("oculto");
+
+  if (item.subtipoEspecial === "polaroidFlip") {
+    dom.marcoPolaroid.classList.add("oculto");
+    dom.seccionJuego.classList.remove("oculto");
+    dom.seccionJuego.innerHTML = `
+      <div class="flip-escena">
+        <div id="flipTarjeta" class="flip-tarjeta" role="button" tabindex="0" aria-label="Voltear foto para ver nota secreta">
+          <div class="flip-cara">
+            <span class="washi-tape washi-izq" aria-hidden="true"></span>
+            <span class="washi-tape washi-der" aria-hidden="true"></span>
+            <div class="contenedor-foto">
+              <img class="imagen-dia" src="${item.foto}" alt="${item.pieFoto}">
+            </div>
+            <p class="pie-foto">${item.pieFoto}</p>
+          </div>
+          <div class="flip-cara flip-reverso">
+            <p class="flip-nota">${item.notaAtras}</p>
+            <p class="flip-pista">Toca otra vez para regresar a la foto</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const tarjeta = dom.seccionJuego.querySelector("#flipTarjeta");
+    const alternarFlip = () => tarjeta.classList.toggle("volteada");
+    tarjeta.addEventListener("click", alternarFlip);
+    tarjeta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        alternarFlip();
+      }
+    });
+
+    let nivel = 25;
+    dom.seccionExtra.classList.remove("oculto");
+    dom.seccionExtra.innerHTML = `
+      <p class="juego-instruccion" style="margin-bottom:4px;">Medidor de confianza para salir raros en fotos</p>
+      <div class="juego-estado-barra" style="justify-content:center;margin-bottom:0;">
+        <span id="medidorTexto">25 por ciento</span>
+      </div>
+      <div class="medidor-barra-fondo">
+        <div id="medidorRelleno" class="medidor-barra-relleno"></div>
+      </div>
+      <div class="btn-juego-centro" style="margin-top:0;">
+        <button id="btnSubirMedidor" class="btn-juego-accion btn-juego-dorado" type="button">Subir confianza</button>
+      </div>
+    `;
+
+    const txt = dom.seccionExtra.querySelector("#medidorTexto");
+    const barra = dom.seccionExtra.querySelector("#medidorRelleno");
+    const btnMed = dom.seccionExtra.querySelector("#btnSubirMedidor");
+
+    btnMed.addEventListener("click", () => {
+      if (nivel < 100) {
+        nivel += 25;
+        txt.textContent = `${nivel} por ciento`;
+        barra.style.width = `${nivel}%`;
+      } else {
+        nivel = 1000;
+        txt.textContent = "1000 por ciento, confianza infinita";
+        barra.style.width = "100%";
+        btnMed.disabled = true;
+        btnMed.textContent = "Nivel máximo alcanzado";
+        lanzarConfeti();
+      }
+    });
+    return;
+  }
+
+  if (item.subtipoEspecial === "buzon") {
+    dom.seccionExtra.classList.remove("oculto");
+    dom.seccionExtra.innerHTML = `
+      <h3 class="buzon-titulo">${item.buzonPregunta}</h3>
+      <div id="buzonChips" class="buzon-chips">
+        ${item.buzonOpciones
+          .map((op) => `<button class="buzon-chip" type="button">${op}</button>`)
+          .join("")}
+      </div>
+      <input id="buzonInput" class="buzon-input" type="text" placeholder="O escribe tu antojo aquí">
+      <div class="btn-juego-centro" style="margin-top:0;">
+        <a id="btnEnviarBuzon" class="btn-juego-accion btn-juego-dorado" style="text-decoration:none;width:100%;" href="#" target="_blank" rel="noopener noreferrer">
+          Mandar respuesta por WhatsApp
+        </a>
+      </div>
+    `;
+
+    const input = dom.seccionExtra.querySelector("#buzonInput");
+    const btnWa = dom.seccionExtra.querySelector("#btnEnviarBuzon");
+    const chips = dom.seccionExtra.querySelectorAll(".buzon-chip");
+
+    const actualizarEnlace = () => {
+      const texto = input.value.trim() || "algo rico que escojamos juntos";
+      btnWa.href = construirEnlaceWhatsApp(`Amor, para la próxima vez quiero que cocinemos ${texto}`);
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("activo"));
+        chip.classList.add("activo");
+        input.value = chip.textContent;
+        actualizarEnlace();
+      });
+    });
+
+    input.addEventListener("input", () => {
+      chips.forEach((c) => c.classList.remove("activo"));
+      actualizarEnlace();
+    });
+
+    actualizarEnlace();
+  }
+}
+
 function abrirModalDia(item) {
   const eraNuevo = !estado.abiertos.includes(item.dia);
   if (eraNuevo) {
@@ -991,6 +1218,8 @@ function abrirModalDia(item) {
     dom.seccionRasca.classList.add("oculto");
     iniciarJuegoModal(item, false);
   }
+
+  renderizarExtrasEspeciales(item);
 
   dom.modalDia.hidden = false;
   document.body.classList.add("modal-abierto");
@@ -1134,6 +1363,8 @@ function verificarProgresoRasca(ctx, ancho, alto, item) {
 
 function cerrarModalDia() {
   limpiarJuegoActual();
+  dom.seccionExtra.innerHTML = "";
+  dom.seccionExtra.classList.add("oculto");
   dom.bloqueSpotify.innerHTML = "";
   dom.bloqueSpotify.classList.add("oculto");
   dom.modalDia.hidden = true;
