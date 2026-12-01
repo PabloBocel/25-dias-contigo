@@ -26,7 +26,7 @@ export const DIAS_ADVIENTO = [
     foto: "assets/fotos/foto-01.jpg",
     pieFoto: "Tu suéter crema, el mío verde y esa risa frente al espejo",
     titulo: "Empieza nuestro mes",
-    carta: "Hoy arranca diciembre y quise armarte este rincón solo para nosotros. Ya llevamos 2 años y 8 meses juntos y todavía me da la misma alegría verte sonreír así en el espejo. Abre un sobre cada día y disfruta cada sorpresa.",
+    carta: "Hoy arranca diciembre y quise armarte este rincón solo para nosotros. Ya llevamos 2 años y 8 meses juntos, esta foto es la primera que nos tomamos ya como pareja y me da tanta alegría verla, espero que a ti también te encante. Abre un sobre cada día y disfruta cada sorpresa.",
     firma: "Con todo mi amor, Pablo Bocel",
     vale: {
       titulo: "Vale por un abrazo largo de los que reinician el día",
