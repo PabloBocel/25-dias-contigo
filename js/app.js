@@ -945,14 +945,31 @@ function montarReceta(item) {
   dom.seccionJuego.innerHTML = `
     <p class="juego-instruccion">${item.instruccionJuego}</p>
     <div class="juego-estado-barra">
-      <span>Ingredientes listos</span>
-      <span id="recetaConteo">0 de ${total}</span>
+      <span>Marca todos los ingredientes</span>
+      <span id="recetaConteo">0 de ${total} marcados</span>
+    </div>
+    <div class="receta-progreso-barra" aria-hidden="true">
+      <div id="recetaProgresoRelleno" class="receta-progreso-relleno"></div>
     </div>
     <div id="recetaLista" class="receta-lista"></div>
+    <div id="recetaEscenaMezcla" class="receta-escena-mezcla" aria-live="polite">
+      <div class="receta-chispas" aria-hidden="true">
+        <span>✦</span><span>♥</span><span>✦</span>
+      </div>
+      <svg class="receta-bowl-svg" viewBox="0 0 96 68" width="84" height="60" fill="none" aria-hidden="true">
+        <path d="M56 12L44 36" stroke="#b5893a" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M16 32h64c0 17-13 28-32 28S16 49 16 32z" fill="#37644b" stroke="#1c2b22" stroke-width="2.2"/>
+        <path d="M22 32h52" stroke="#cfa85b" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <p id="recetaEstadoTexto" class="receta-estado-texto">Te faltan ${total} ingredientes</p>
+    </div>
   `;
 
   const lista = dom.seccionJuego.querySelector("#recetaLista");
   const conteo = dom.seccionJuego.querySelector("#recetaConteo");
+  const relleno = dom.seccionJuego.querySelector("#recetaProgresoRelleno");
+  const escena = dom.seccionJuego.querySelector("#recetaEscenaMezcla");
+  const estadoTxt = dom.seccionJuego.querySelector("#recetaEstadoTexto");
 
   item.recetaIngredientes.forEach((texto) => {
     const btn = document.createElement("button");
@@ -967,10 +984,26 @@ function montarReceta(item) {
       btn.classList.add("marcado");
       btn.querySelector(".receta-check").textContent = "✓";
       marcados += 1;
-      conteo.textContent = `${marcados} de ${total}`;
-      if (marcados === total) {
-        dom.seccionJuego.querySelector(".juego-instruccion").textContent = "Receta lista con mucho cariño";
-        setTimeout(() => marcarJuegoCompletado(item), 350);
+      conteo.textContent = `${marcados} de ${total} marcados`;
+      relleno.style.width = `${Math.round((marcados / total) * 100)}%`;
+
+      escena.classList.remove("salto");
+      void escena.offsetWidth;
+      escena.classList.add("salto");
+
+      const faltan = total - marcados;
+      if (faltan > 0) {
+        estadoTxt.textContent = faltan === 1 ? "Falta solo 1 ingrediente más" : `Te faltan ${faltan} ingredientes`;
+      } else {
+        dom.seccionJuego.querySelector(".juego-instruccion").textContent = "Mezclando los 4 ingredientes";
+        estadoTxt.textContent = "Mezclando todo con mucho amor";
+        escena.classList.remove("salto");
+        escena.classList.add("mezclando");
+        setTimeout(() => {
+          escena.classList.remove("mezclando");
+          dom.seccionJuego.querySelector(".juego-instruccion").textContent = "Receta lista con mucho cariño";
+          marcarJuegoCompletado(item);
+        }, 1150);
       }
     });
     lista.appendChild(btn);
@@ -1049,26 +1082,39 @@ function renderizarExtrasEspeciales(item) {
     dom.marcoPolaroid.classList.add("oculto");
     dom.seccionJuego.classList.remove("oculto");
     dom.seccionJuego.innerHTML = `
-      <div class="flip-escena">
-        <div id="flipTarjeta" class="flip-tarjeta" role="button" tabindex="0" aria-label="Voltear foto para ver nota secreta">
-          <div class="flip-cara">
-            <span class="washi-tape washi-izq" aria-hidden="true"></span>
-            <span class="washi-tape washi-der" aria-hidden="true"></span>
-            <div class="contenedor-foto">
-              <img class="imagen-dia" src="${item.foto}" alt="${item.pieFoto}">
+      <div id="flipEnvoltorio" class="flip-envoltorio">
+        <div class="flip-escena">
+          <div id="flipTarjeta" class="flip-tarjeta" role="button" tabindex="0" aria-label="Voltear foto para ver nota secreta">
+            <div class="flip-cara">
+              <span class="washi-tape washi-izq" aria-hidden="true"></span>
+              <span class="washi-tape washi-der" aria-hidden="true"></span>
+              <div class="contenedor-foto">
+                <img class="imagen-dia" src="${item.foto}" alt="${item.pieFoto}">
+              </div>
+              <p class="pie-foto">${item.pieFoto}</p>
             </div>
-            <p class="pie-foto">${item.pieFoto}</p>
+            <div class="flip-cara flip-reverso">
+              <p class="flip-nota">${item.notaAtras}</p>
+              <p class="flip-pista">Toca otra vez para regresar a la foto</p>
+            </div>
           </div>
-          <div class="flip-cara flip-reverso">
-            <p class="flip-nota">${item.notaAtras}</p>
-            <p class="flip-pista">Toca otra vez para regresar a la foto</p>
-          </div>
+        </div>
+        <div class="flecha-doodle" aria-hidden="true">
+          <p class="flecha-doodle-texto">Dale vuelta a la imagen</p>
+          <svg viewBox="0 0 88 54" width="84" height="52" fill="none">
+            <path d="M74 10C58 4 38 14 14 34" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 2"/>
+            <path d="M24 22L12 35L28 38" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
     `;
 
+    const envoltorio = dom.seccionJuego.querySelector("#flipEnvoltorio");
     const tarjeta = dom.seccionJuego.querySelector("#flipTarjeta");
-    const alternarFlip = () => tarjeta.classList.toggle("volteada");
+    const alternarFlip = () => {
+      tarjeta.classList.toggle("volteada");
+      envoltorio.classList.toggle("volteada");
+    };
     tarjeta.addEventListener("click", alternarFlip);
     tarjeta.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {

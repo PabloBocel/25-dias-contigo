@@ -1642,10 +1642,139 @@ body.modal-abierto {
   border-color: var(--verde-pino);
 }
 
+.receta-progreso-barra {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #dde7df;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.receta-progreso-relleno {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4b7459 0%, #cfa85b 100%);
+  transition: width 0.3s ease;
+}
+
+.receta-escena-mezcla {
+  position: relative;
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 250, 238, 0.9);
+  border: 1px dashed rgba(158, 118, 48, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.receta-bowl-svg {
+  transition: transform 0.22s ease;
+}
+
+.receta-escena-mezcla.salto .receta-bowl-svg {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.receta-escena-mezcla.mezclando .receta-bowl-svg {
+  animation: sacudirBowl 0.28s infinite ease-in-out;
+}
+
+@keyframes sacudirBowl {
+  0%, 100% { transform: rotate(0deg) scale(1.04); }
+  25% { transform: rotate(-9deg) scale(1.08); }
+  75% { transform: rotate(9deg) scale(1.08); }
+}
+
+.receta-chispas {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--dorado-oscuro);
+  font-size: 1.05rem;
+}
+
+.receta-escena-mezcla.mezclando .receta-chispas {
+  opacity: 1;
+}
+
+.receta-escena-mezcla.mezclando .receta-chispas span {
+  animation: subirDestello 0.8s infinite ease-out;
+}
+
+.receta-escena-mezcla.mezclando .receta-chispas span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.receta-escena-mezcla.mezclando .receta-chispas span:nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+@keyframes subirDestello {
+  0% { transform: translateY(10px) scale(0.7); opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-16px) scale(1.2); opacity: 0; }
+}
+
+.receta-estado-texto {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--verde-pino);
+  text-align: center;
+}
+
 /* Polaroid Flip 3D y Medidor Dia 6 */
+.flip-envoltorio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.flecha-doodle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 122px;
+  color: var(--verde-pino);
+  text-align: center;
+  animation: flotarDoodle 2.2s infinite ease-in-out;
+  transition: opacity 0.25s ease;
+}
+
+.flip-envoltorio.volteada .flecha-doodle {
+  opacity: 0.45;
+}
+
+.flecha-doodle-texto {
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+  transform: rotate(-4deg);
+}
+
+@keyframes flotarDoodle {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-5px); }
+}
+
 .flip-escena {
-  width: min(100%, 340px);
-  margin: 0 auto;
+  width: min(100%, 290px);
+  margin: 0;
   perspective: 1100px;
 }
 

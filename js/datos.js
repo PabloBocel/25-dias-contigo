@@ -64,7 +64,7 @@ export const DIAS_ADVIENTO = [
     subtipoJuego: "receta",
     temaSobre: "oliva",
     foto: "assets/fotos/foto-04.jpg",
-    instruccionJuego: "Toca los 4 ingredientes para mezclar nuestra receta y abrir el recuerdo",
+    instruccionJuego: "Marca los 4 ingredientes uno por uno para mezclar nuestra receta",
     recetaIngredientes: [
       "2 tazas de risas en cualquier lugar",
       "1 pizca de paciencia cuando toca improvisar",
