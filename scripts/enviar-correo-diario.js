@@ -115,7 +115,12 @@ function enviarSmtpGmail({ remitente, appPassword, destino, asunto, html }) {
       } else if (paso === 7) {
         paso = 8;
         const asuntoB64 = Buffer.from(asunto, "utf8").toString("base64");
+        const htmlB64 = Buffer.from(html, "utf8")
+          .toString("base64")
+          .replace(/.{1,76}/g, "$&\r\n")
+          .trimEnd();
         const mensaje = [
+          `Date: ${new Date().toUTCString()}`,
           `From: Pablo Bocel <${remitente}>`,
           `To: <${destino}>`,
           `Subject: =?UTF-8?B?${asuntoB64}?=`,
@@ -123,7 +128,7 @@ function enviarSmtpGmail({ remitente, appPassword, destino, asunto, html }) {
           "Content-Type: text/html; charset=UTF-8",
           "Content-Transfer-Encoding: base64",
           "",
-          Buffer.from(html, "utf8").toString("base64"),
+          htmlB64,
           "."
         ].join("\r\n");
         enviarLinea(mensaje);
